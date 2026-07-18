@@ -1,0 +1,131 @@
+-- ==========================================
+-- MINKEY HUB - INK GAME EDITION
+-- ==========================================
+
+-- Prevent duplicate UI instances from running
+if game:GetService("CoreGui"):FindFirstChild("MinkeyHub") then
+    game:GetService("CoreGui").MinkeyHub:Destroy()
+end
+
+-- Map coordinates for the Ink Game's Red Light Green Light mode
+-- (Adjust these numbers slightly if the map positions update)
+local START_LINE_POSITION = Vector3.new(-240, 4, 0)
+local FINISH_LINE_POSITION = Vector3.new(240, 4, 0)
+
+-- Core GUI Layer Setup
+local MinkeyHub = Instance.new("ScreenGui")
+MinkeyHub.Name = "MinkeyHub"
+MinkeyHub.Parent = game:GetService("CoreGui")
+MinkeyHub.ResetOnSpawn = false
+
+-- Main Hub Window Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 260, 0, 180)
+MainFrame.Position = UDim2.new(0.5, -130, 0.4, -90)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Active = true
+MainFrame.Draggable = true -- Allows you to drag the hub around your mobile screen
+MainFrame.Parent = MinkeyHub
+
+-- Rounded Window Corners
+local MainUICorner = Instance.new("UICorner")
+MainUICorner.CornerRadius = UDim.new(0, 12)
+MainUICorner.Parent = MainFrame
+
+-- Top Banner Title (Ringta Style Header)
+local TitleBar = Instance.new("TextLabel")
+TitleBar.Name = "TitleBar"
+TitleBar.Size = UDim2.new(1, 0, 0, 35)
+TitleBar.BackgroundColor3 = Color3.fromRGB(255, 60, 60) -- Neon Red Theme
+TitleBar.Text = "  🐒 MINKEY HUB | Ink Game"
+TitleBar.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleBar.TextSize = 16
+TitleBar.Font = Enum.Font.SourceSansBold
+TitleBar.TextXAlignment = Enum.TextXAlignment.Left
+TitleBar.Parent = MainFrame
+
+local TitleUICorner = Instance.new("UICorner")
+TitleUICorner.CornerRadius = UDim.new(0, 12)
+TitleUICorner.Parent = TitleBar
+
+-- Subtitle/Status Label
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, 0, 0, 20)
+StatusLabel.Position = UDim2.new(0, 0, 0, 40)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Mode: Red Light, Green Light"
+StatusLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+StatusLabel.TextSize = 12
+StatusLabel.Font = Enum.Font.SourceSansItalic
+StatusLabel.Parent = MainFrame
+
+-- Helper Function to safely move the local player
+local function teleportLocalPlayer(targetVector3)
+    local player = game:GetService("Players").LocalPlayer
+    if player and player.Character then
+        local rootPart = player.Character:FindFirstChild("HumanoidRootPart")
+        if rootPart then
+            rootPart.CFrame = CFrame.new(targetVector3)
+        end
+    end
+end
+
+-- BUTTON 1: HELP PLAYERS (Teleport straight to the finish line)
+local HelpButton = Instance.new("TextButton")
+HelpButton.Name = "HelpButton"
+HelpButton.Size = UDim2.new(0, 220, 0, 40)
+HelpButton.Position = UDim2.new(0, 20, 0, 70)
+HelpButton.BackgroundColor3 = Color3.fromRGB(46, 204, 113) -- Green
+HelpButton.Text = "Help Players (TP to Finish)"
+HelpButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+HelpButton.TextSize = 14
+HelpButton.Font = Enum.Font.SourceSansBold
+HelpButton.Parent = MainFrame
+
+local HelpCorner = Instance.new("UICorner")
+HelpCorner.CornerRadius = UDim.new(0, 8)
+HelpCorner.Parent = HelpButton
+
+HelpButton.MouseButton1Click:Connect(function()
+    teleportLocalPlayer(FINISH_LINE_POSITION)
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "Minkey Hub";
+        Text = "Teleported to the finish line area!";
+        Duration = 3;
+    })
+end)
+
+-- BUTTON 2: TROLL PLAYERS (Teleport back to the start line)
+local TrollButton = Instance.new("TextButton")
+TrollButton.Name = "TrollButton"
+TrollButton.Size = UDim2.new(0, 220, 0, 40)
+TrollButton.Position = UDim2.new(0, 20, 0, 120)
+TrollButton.BackgroundColor3 = Color3.fromRGB(231, 76, 60) -- Red
+TrollButton.Text = "Troll Players (TP to Start)"
+TrollButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+TrollButton.TextSize = 14
+TrollButton.Font = Enum.Font.SourceSansBold
+TrollButton.Parent = MainFrame
+
+local TrollCorner = Instance.new("UICorner")
+TrollCorner.CornerRadius = UDim.new(0, 8)
+TrollCorner.Parent = TrollButton
+
+TrollButton.MouseButton1Click:Connect(function()
+    teleportLocalPlayer(START_LINE_POSITION)
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "Minkey Hub";
+        Text = "Teleported back to the starting line!";
+        Duration = 3;
+    })
+end)
+
+-- Execute confirmation notification
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Minkey Hub Loaded!";
+    Text = "Enjoy playing the Ink Game.";
+    Duration = 4;
+})
